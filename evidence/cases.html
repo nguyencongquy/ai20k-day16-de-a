@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề A – Ảnh minh họa</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #172a38;
+  --muted: #435b67;
+  --line: #dce8e8;
+  --teal: #086356;
+  --blue: #1553a0;
+  --red: #a32a32;
+  --paper: #fff;
+  --radius: 18px;
+}
+* {box-sizing: border-box}
+html {scroll-behavior: smooth}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: radial-gradient(ellipse at top left,#def8ee 0%,transparent 32rem),
+              linear-gradient(145deg,#f7fffc,#f6fbff 62%,#fffdf4);
+  font: 16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+main {max-width: 1190px; margin: auto; padding: clamp(16px,4vw,42px)}
+h1,h2,h3,p,figure {margin: 0}
+h1 {max-width: 33ch; font-size: clamp(1.55rem,3.2vw,2.5rem); line-height: 1.18}
+h2 {font-size: clamp(1.18rem,2.1vw,1.42rem); line-height: 1.3}
+h3 {font-size: 1rem; line-height: 1.35}
+header {
+  background: linear-gradient(122deg,#fff 12%,#effbf6 65%,#e5f4ff);
+  border: 1px solid #d3ebe6;
+  border-radius: 24px;
+  padding: clamp(20px,4.3vw,42px);
+  box-shadow: 0 14px 40px #15564b14;
+}
+header p {max-width: 76ch; margin-top: 9px; color: var(--muted)}
+header h2 {color: var(--teal); margin-top: 18px}
+nav {display: flex; gap: 9px; flex-wrap: wrap; margin-top: 18px}
+nav a {
+  border: 1px solid #b1d7cc;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: white;
+  color: var(--teal);
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+nav a:first-child {background: var(--teal); color: white; border-color: var(--teal)}
+nav a:hover {box-shadow: 0 4px 14px #0b5f4930; transform: translateY(-2px)}
+a {color: var(--blue); text-underline-offset: 3px}
+a:focus-visible {outline: 2px solid var(--blue); outline-offset: 4px}
+.case {
+  margin: 21px 0;
+  padding: clamp(15px,2.6vw,26px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 26px #24424c0a;
+}
+.case:target {border-color: #57ae96; box-shadow: 0 8px 28px #087a5324}
+.walkthrough-grid {margin-top: 14px}
+.walkthrough h3 {margin-bottom: 4px; color: var(--teal)}
+.walkthrough p {margin-bottom: 9px; color: var(--muted)}
+.walkthrough figure {margin-bottom: 12px; border: 1px solid var(--line); border-radius: 11px; overflow: hidden}
+.tiles {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px}
+.tiles figcaption {padding: 3px 9px; font-size: .85rem}
+.case-note {
+  margin-top: 13px;
+  border-left: 3px solid #e4ad43;
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: #fff8e7;
+}
+.outcome {background: linear-gradient(140deg,#fff,#f2fff8)}
+.outcome p {margin-top: 8px}
+.outcome .comparison {margin-top: 14px}
+.metric {
+  --tint: #edf5ff;
+  --bar: #3676bd;
+  padding: 15px;
+  border-radius: 13px;
+  color: #245282;
+  background: var(--tint);
+}
+.metric.proposed {--tint: #def8eb; --bar: #1a9a70; color: #165c47}
+.metric strong {display: block; font-size: clamp(1.13rem,2vw,1.42rem)}
+.metric span:last-child {font-size: .88rem}
+.meter {height: 8px; margin: 7px 0 4px; border-radius: 12px; background: #fff; overflow: hidden}
+.meter span {display: block; height: 100%; border-radius: inherit; background: var(--bar)}
+.hit {color: var(--teal)}
+.false-hit {color: var(--red)}
+.skipped {color: #69497f}
+.meta {color: var(--muted); font-size: .88rem; margin: 5px 0 15px}
+.comparison {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; align-items: start}
+figure {min-width: 0}
+.comparison>figure {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+figcaption {padding: 10px 12px; background: #f2f8ff}
+.comparison>figure:nth-of-type(2)>figcaption {background: #fff2f0}
+figcaption h3 {margin-bottom: 4px}
+figcaption p {font-size: .91rem}
+figcaption p+p {margin-top: 3px}
+svg {display: block; width: 100%; height: auto; fill: none}
+.signal {stroke: #2687ff; stroke-width: 2.5; stroke-dasharray: 5 3}
+.detected {stroke: #32cd82; stroke-width: 2.5}
+.missed {stroke: #ff4338; stroke-width: 3}
+.key {font-weight: 750}
+.signal-key {color: var(--blue)}
+.missed-key {color: var(--red)}
+.zoom {display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px}
+.zoom span,.zoom figcaption {font-size: .86rem}
+.zoom figure {width: clamp(60px,8vw,96px); transition: transform .18s ease}
+.zoom figure:hover {transform: scale(1.08)}
+.zoom figcaption {text-align: center; padding: 2px}
+footer {font-size: .86rem; color: var(--muted)}
+@media (max-width: 740px) {
+  .comparison {grid-template-columns: 1fr}
+  .comparison>figure {display: block}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto}
+  nav a,.zoom figure {transition: none}
+  nav a:hover,.zoom figure:hover {transform: none}
+}
+</style></head><body><main>
+<header>
+<h1>Làm thế nào tìm ảnh có người nhỏ mà mô hình bỏ sót trong kho chưa gán nhãn?</h1>
+<p>Đây là câu hỏi của đề A, slide 42. Ta có thể kiểm tra 20 ảnh trong kho. PoC giấu nhãn COCO khi
+chọn ảnh để mô phỏng một kho chưa gán nhãn. Một ảnh có lỗi nếu SSDlite bỏ sót ít nhất một người có khung COCO cao dưới 32 px trên ảnh nguyên.</p>
+<h2>Vì sao thử cắt ảnh?</h2>
+<p>SSDlite đưa cả ảnh và từng vùng cắt về cùng kích thước đầu vào 320 × 320. Khi đưa vùng cắt vào,
+người nhỏ chiếm nhiều pixel hơn và mô hình có thể nhận ra họ. PoC dùng tín hiệu mới này để ưu tiên
+ảnh cần kiểm tra. <a href="https://arxiv.org/abs/2202.06934">Ý tưởng cắt ảnh trong nghiên cứu SAHI</a></p>
+<nav aria-label="Đi nhanh"><a href="#vi-du">Xem ví dụ từng bước</a><a href="#ca-176037">Xem bước kiểm chứng</a><a href="#ket-qua">Xem kết quả 20 ảnh</a></nav>
+</header>
+<p>Bản sơ đồ. Chạy bước verify để xem trình tự trên ảnh cục bộ.</p>
+<section class="case walkthrough" id="vi-du">
+  <h2>Ví dụ với ảnh xe buýt</h2>
+  <div class="comparison walkthrough-grid">
+    <div>
+      <h3>1. Bắt đầu từ ảnh gốc</h3>
+      <p>Đây là ảnh COCO 176037, trước khi vẽ bất kỳ khung nào.</p>
+      <figure><svg viewBox="0 0 640 431" role="img" aria-label="Ảnh COCO gốc, chưa vẽ khung"><rect width="640" height="431" fill="#e8edf3"/></svg></figure>
+      <h3>2. Chạy SSDlite trên cả ảnh</h3>
+      <p>Mô hình trả về <strong>0 dự đoán người đạt ngưỡng</strong>.
+      Đầu ra này chưa cho biết mô hình đã bỏ sót ai.</p>
+    </div>
+    <div>
+      <h3>3. Chạy cùng mô hình trên bốn vùng cắt</h3>
+      <p>Bốn vùng lấy từ ảnh gốc ở bước 1 và có phần chồng lên nhau.
+      Những dự đoán người nhỏ mới xuất hiện sẽ được quy về vị trí trên ảnh gốc.</p>
+      <div class="tiles"><figure><svg viewBox="0 0 400 269" role="img" aria-label="Vùng cắt trên trái của ảnh gốc"><rect width="640" height="431" fill="#e8edf3"/></svg><figcaption>Trên trái</figcaption></figure><figure><svg viewBox="240 0 400 269" role="img" aria-label="Vùng cắt trên phải của ảnh gốc"><rect width="640" height="431" fill="#e8edf3"/></svg><figcaption>Trên phải</figcaption></figure><figure><svg viewBox="0 162 400 269" role="img" aria-label="Vùng cắt dưới trái của ảnh gốc"><rect width="640" height="431" fill="#e8edf3"/></svg><figcaption>Dưới trái</figcaption></figure><figure><svg viewBox="240 162 400 269" role="img" aria-label="Vùng cắt dưới phải của ảnh gốc"><rect width="640" height="431" fill="#e8edf3"/></svg><figcaption>Dưới phải</figcaption></figure></div>
+      <p><strong>7 dự đoán</strong> đủ điều kiện làm tín hiệu.
+      Chương trình dùng tín hiệu này để ưu tiên ảnh. Nét đứt xanh ở bước 4 cho thấy vị trí của chúng.</p>
+    </div>
+  </div>
+</section>
+<section class="case" id="ca-176037">
+  <h2>4. Mở nhãn COCO sau khi chọn ảnh</h2><p class="hit"><strong>Chọn đúng ảnh có lỗi</strong></p>
+  <p class="meta">COCO 176037 · Hạng 1/20 trong danh sách đề xuất · <a href="http://farm9.staticflickr.com/8046/8140155314_abf7a6c841_z.jpg">Ảnh nguồn trên Flickr</a></p>
+  <div class="comparison">
+    <figure>
+      <figcaption>
+        <h3>Vì sao ảnh được chọn?</h3>
+        <p><span class="key signal-key">Nét đứt xanh</span> là dự đoán từ vùng cắt.</p>
+        <p>7 dự đoán người nhỏ từ vùng cắt. Điểm ưu tiên cao nhất 0,501.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 431" role="img" aria-label="Các dự đoán dùng để ưu tiên ảnh"><rect width="640" height="431" fill="#e8edf3"/><rect x="63.60" y="212.07" width="11.91" height="21.41" class="signal" vector-effect="non-scaling-stroke"/><rect x="39.40" y="215.47" width="10.58" height="20.42" class="signal" vector-effect="non-scaling-stroke"/><rect x="571.02" y="222.91" width="15.94" height="23.96" class="signal" vector-effect="non-scaling-stroke"/><rect x="603.24" y="216.55" width="8.68" height="16.65" class="signal" vector-effect="non-scaling-stroke"/><rect x="467.07" y="235.64" width="21.48" height="28.18" class="signal" vector-effect="non-scaling-stroke"/><rect x="553.41" y="223.00" width="12.97" height="23.53" class="signal" vector-effect="non-scaling-stroke"/><rect x="441.00" y="235.20" width="26.68" height="31.12" class="signal" vector-effect="non-scaling-stroke"/></svg>
+    </figure>
+    <figure>
+      <figcaption>
+        <h3>Ảnh có lỗi thật theo nhãn COCO?</h3>
+        <p><span class="key missed-key">Khung đỏ</span> là người nhỏ bị bỏ sót.</p>
+        <p>Đối chiếu COCO xác nhận 2 người nhỏ bị bỏ sót. 0 dự đoán người đạt ngưỡng trên ảnh nguyên.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 431" role="img" aria-label="Những người nhỏ bị bỏ sót theo nhãn COCO"><rect width="640" height="431" fill="#e8edf3"/><rect x="581.80" y="219.06" width="14.18" height="31.21" class="missed" vector-effect="non-scaling-stroke"/><rect x="564.28" y="220.65" width="7.51" height="26.70" class="missed" vector-effect="non-scaling-stroke"/></svg>
+      <div class="zoom"><span>Phóng to khung đỏ</span><figure><svg viewBox="552.9984999999999 198.7735 71.78300000000002 71.78300000000002" role="img" aria-label="Vùng phóng to quanh nhãn COCO"><rect width="640" height="431" fill="#e8edf3"/><rect x="581.80" y="219.06" width="14.18" height="31.21" class="missed" vector-effect="non-scaling-stroke"/></svg><figcaption>31.2 px</figcaption></figure><figure><svg viewBox="537.3299999999999 203.29500000000002 61.40999999999997 61.40999999999997" role="img" aria-label="Vùng phóng to quanh nhãn COCO"><rect width="640" height="431" fill="#e8edf3"/><rect x="564.28" y="220.65" width="7.51" height="26.70" class="missed" vector-effect="non-scaling-stroke"/></svg><figcaption>26.7 px</figcaption></figure></div>
+    </figure>
+  </div>
+  <p class="case-note">Nét xanh trên quảng cáo xe buýt là ví dụ mô hình đoán nhầm. Tấm ảnh vẫn được tính là chọn đúng vì hai khung đỏ bên phải xe xác nhận có người nhỏ mà SSDlite bỏ sót khi chạy trên ảnh nguyên.</p>
+</section>
+<section class="case outcome" id="ket-qua">
+  <h2>Trả lời câu hỏi đề A</h2>
+  <p>Chọn từ cùng kho 110 ảnh, mỗi cách lấy 20 ảnh để kiểm tra.
+  Hai danh sách được chốt trước khi đối chiếu nhãn COCO.</p>
+  <div class="comparison">
+    <div class="metric baseline">
+      <span>Chọn ngẫu nhiên</span>
+      <strong>2/20 ảnh có lỗi</strong>
+      <div class="meter" aria-hidden="true"><span style="width:10%"></span></div>
+      <span>10% ảnh kiểm tra</span>
+    </div>
+    <div class="metric proposed">
+      <span>Ưu tiên bằng tín hiệu từ vùng cắt</span>
+      <strong>8/20 ảnh có lỗi</strong>
+      <div class="meter" aria-hidden="true"><span style="width:40%"></span></div>
+      <span>40% ảnh kiểm tra</span>
+    </div>
+  </div>
+  <p>Chênh +30 điểm phần trăm. Kết quả đo hiệu quả chọn ảnh cần kiểm tra trên lần thử này.</p>
+</section><h2>Hai ca để thấy giới hạn của cách chọn</h2>
+<section class="case" id="ca-465675">
+  <h2 class="false-hit">Chọn ảnh nhưng COCO không xác nhận lỗi</h2>
+  <p class="meta">COCO 465675 · Hạng 3/20 trong danh sách đề xuất · <a href="http://farm7.staticflickr.com/6041/6296158420_868a46d225_z.jpg">Ảnh nguồn trên Flickr</a></p>
+  <div class="comparison">
+    <figure>
+      <figcaption>
+        <h3>Vì sao ảnh được chọn?</h3>
+        <p><span class="key signal-key">Nét đứt xanh</span> là dự đoán từ vùng cắt.</p>
+        <p>4 dự đoán người nhỏ từ vùng cắt. Điểm ưu tiên cao nhất 0,352.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 403" role="img" aria-label="Các dự đoán dùng để ưu tiên ảnh"><rect width="640" height="403" fill="#e8edf3"/><rect x="590.94" y="227.01" width="4.49" height="8.27" class="signal" vector-effect="non-scaling-stroke"/><rect x="585.56" y="229.08" width="4.21" height="9.99" class="signal" vector-effect="non-scaling-stroke"/><rect x="309.38" y="183.07" width="26.07" height="22.45" class="signal" vector-effect="non-scaling-stroke"/><rect x="301.96" y="180.16" width="26.83" height="26.93" class="signal" vector-effect="non-scaling-stroke"/></svg>
+    </figure>
+    <figure>
+      <figcaption>
+        <h3>Ảnh có lỗi thật theo nhãn COCO?</h3>
+        <p><span class="key missed-key">Khung đỏ</span> là người nhỏ bị bỏ sót.</p>
+        <p>Đối chiếu COCO không xác nhận ca bỏ sót người nhỏ nào. 0 dự đoán người đạt ngưỡng trên ảnh nguyên.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 403" role="img" aria-label="Những người nhỏ bị bỏ sót theo nhãn COCO"><rect width="640" height="403" fill="#e8edf3"/></svg>
+
+    </figure>
+  </div>
+
+</section>
+<section class="case" id="ca-217400">
+  <h2 class="skipped">Có lỗi và nằm ngoài top 20</h2>
+  <p class="meta">COCO 217400 · Ngoài danh sách đề xuất · <a href="http://farm4.staticflickr.com/3701/9998539994_ed1c0167e4_z.jpg">Ảnh nguồn trên Flickr</a></p>
+  <div class="comparison">
+    <figure>
+      <figcaption>
+        <h3>Vì sao ảnh được chọn?</h3>
+        <p><span class="key signal-key">Nét đứt xanh</span> là dự đoán từ vùng cắt.</p>
+        <p>Không có dự đoán từ vùng cắt đủ điều kiện. Điểm ưu tiên bằng 0.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 480" role="img" aria-label="Các dự đoán dùng để ưu tiên ảnh"><rect width="640" height="480" fill="#e8edf3"/></svg>
+    </figure>
+    <figure>
+      <figcaption>
+        <h3>Ảnh có lỗi thật theo nhãn COCO?</h3>
+        <p><span class="key missed-key">Khung đỏ</span> là người nhỏ bị bỏ sót.</p>
+        <p>Đối chiếu COCO xác nhận 2 người nhỏ bị bỏ sót. 0 dự đoán người đạt ngưỡng trên ảnh nguyên.</p>
+      </figcaption>
+      <svg viewBox="0 0 640 480" role="img" aria-label="Những người nhỏ bị bỏ sót theo nhãn COCO"><rect width="640" height="480" fill="#e8edf3"/><rect x="257.40" y="218.90" width="22.86" height="22.71" class="missed" vector-effect="non-scaling-stroke"/><rect x="94.37" y="225.05" width="9.80" height="13.83" class="missed" vector-effect="non-scaling-stroke"/></svg>
+      <div class="zoom"><span>Phóng to khung đỏ</span><figure><svg viewBox="242.54099999999997 203.96599999999998 52.578000000000024 52.578000000000024" role="img" aria-label="Vùng phóng to quanh nhãn COCO"><rect width="640" height="480" fill="#e8edf3"/><rect x="257.40" y="218.90" width="22.86" height="22.71" class="missed" vector-effect="non-scaling-stroke"/></svg><figcaption>22.7 px</figcaption></figure><figure><svg viewBox="73.27000000000001 205.96500000000003 52 52" role="img" aria-label="Vùng phóng to quanh nhãn COCO"><rect width="640" height="480" fill="#e8edf3"/><rect x="94.37" y="225.05" width="9.80" height="13.83" class="missed" vector-effect="non-scaling-stroke"/></svg><figcaption>13.8 px</figcaption></figure></div>
+    </figure>
+  </div>
+
+</section><footer>Xanh lá, nếu có, là dự đoán người trên ảnh nguyên.
+Nhãn gốc của COCO Consortium, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+Khung đỏ dùng nhãn đã lọc và chuyển sang tọa độ góc.</footer></main></body></html>

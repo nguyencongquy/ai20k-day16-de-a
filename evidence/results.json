@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "hits": 2,
+    "k": 20,
+    "precision_at_k": 0.1
+  },
+  "proposed": {
+    "hits": 8,
+    "k": 20,
+    "precision_at_k": 0.4
+  },
+  "difference_percentage_points": 30.0,
+  "unique_reviewed_images": 28,
+  "overlap_images": 12,
+  "dev_images": 30,
+  "dev_target_images": 5,
+  "pool_images": 110,
+  "pool_target_images": 13,
+  "pool_images_with_tile_signal": 9,
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.7.1",
+    "torchvision": "0.22.1",
+    "device": "cpu"
+  }
+}

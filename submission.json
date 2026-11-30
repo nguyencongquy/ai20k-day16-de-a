@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "2A202603149",
+  "track": "A",
+  "status": "draft",
+  "protocol": {
+    "pool": "MS COCO 2017 val, 110 ảnh có metadata CC BY 2.0",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Lấy 20 ảnh ngẫu nhiên không lặp",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Xếp hạng bất đồng SSDlite ảnh nguyên và 4 vùng cắt; seed dùng khi hòa điểm",
+      "seed": 16
+    },
+    "split_rule": "Seed 16, lọc trùng SHA-256 và dHash ≤ 4 bit rồi chia 30 dev và 110 pool. ID cảnh chưa xác định.",
+    "verification_rule": "Khóa danh sách trước khi dùng nhãn. Ghép 1–1 lớp person, bỏ iscrowd, điểm SSDlite ảnh nguyên ≥0,30, IoU ≥0,50.",
+    "k": 20,
+    "target_failure": "Ảnh có ít nhất một hộp nhãn person cao dưới 32 px ở ảnh nguyên và chưa ghép với dự đoán."
+  }
+}
